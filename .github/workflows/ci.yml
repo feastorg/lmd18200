@@ -63,3 +63,24 @@ jobs:
             pio ci "$dir" --lib=. --board=nanoatmega328new --board=nano_every
             echo "::endgroup::"
           done
+
+  # The one check branch protection requires. It passes only if every job it
+  # needs ended as success or skipped. A job added above joins `needs:`.
+  ok:
+    if: always()
+    needs: [host-tests, examples]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every needed job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          status=0
+          for result in $RESULTS; do
+            case "$result" in
+              success | skipped) ;;
+              *) echo "::error::a needed job ended as '$result'"; status=1 ;;
+            esac
+          done
+          exit "$status"
