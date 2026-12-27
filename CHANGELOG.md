@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Versions before 0.1.5 have no tag, so their headings have no link.
+
 ## [Unreleased]
 
 ### Changed
@@ -30,7 +32,7 @@ meter, and 0.045 A at zero current (#6).
   releasing BRAKE. It used to release BRAKE with PWM still high, which is
   full drive in the last direction until the new PWM was written (#1)
 
-## [0.1.4] - 2026-07-18
+## 0.1.4 - 2026-07-18
 
 ### Fixed
 
@@ -41,14 +43,14 @@ meter, and 0.045 A at zero current (#6).
   motor squeal and needless switching stress (found live on the BREAD bench
   during Slice_DCMT watchdog-trip hold, feastorg/Slice_DCMT#6).
 
-## [0.1.3] - 2026-03-14
+## 0.1.3 - 2026-03-14
 
 ### Fixed
 
 - Removed `"export": {"include": "src"}` from `library.json`; it caused `pio pkg publish` to deposit a generated manifest inside `src/`.
 - Deleted the stale `src/library.json` that was produced by the previous publish.
 
-## [0.1.2] - 2026-03-14
+## 0.1.2 - 2026-03-14
 
 ### Added
 
@@ -63,7 +65,7 @@ meter, and 0.045 A at zero current (#6).
 - Fixed stale inline comments in the example (`rampInterval`, `brakeDuration`, `feedbackInterval`).
 - Updated Serial banner to match new example name.
 
-## [0.1.1] - 2026-03-14
+## 0.1.1 - 2026-03-14
 
 ### Added
 
@@ -76,7 +78,7 @@ meter, and 0.045 A at zero current (#6).
 - Updated `url` in `library.properties` to reflect new repository name.
 - Cleaned up README installation section with separate Arduino IDE and PlatformIO instructions.
 
-## [0.1.0] - 2025-01-01
+## 0.1.0 - 2025-01-01
 
 ### Added
 
@@ -92,7 +94,5 @@ meter, and 0.045 A at zero current (#6).
 - MIT License.
 - README with features overview, installation instructions, and datasheet reference.
 
-[0.1.3]: https://github.com/feastorg/lmd18200/compare/v0.1.2...v0.1.3
-[0.1.2]: https://github.com/feastorg/lmd18200/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/feastorg/lmd18200/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/feastorg/lmd18200/releases/tag/v0.1.0
+[Unreleased]: https://github.com/feastorg/lmd18200/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/feastorg/lmd18200/releases/tag/v0.1.5
