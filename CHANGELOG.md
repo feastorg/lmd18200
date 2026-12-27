@@ -15,7 +15,7 @@ Versions before 0.1.5 have no tag, so their headings have no link.
 
 ### Fixed
 
-- `write(-32768)` drives at full reverse. It set the direction with a duty of 0.
+- `write(-32768)` drives at full reverse. The duty could come out as 0.
 
 ## [0.1.5] - 2026-10-23
 

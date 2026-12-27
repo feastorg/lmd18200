@@ -14,6 +14,10 @@ int main()
   CHECK(fake_pin_level[DIR_PIN] == HIGH);
   CHECK(fake_pin_level[PWM_PIN] == 100);
 
+  motor.write(300);
+  CHECK(fake_pin_level[DIR_PIN] == HIGH);
+  CHECK(fake_pin_level[PWM_PIN] == 255);
+
   motor.write(-300);
   CHECK(fake_pin_level[DIR_PIN] == LOW);
   CHECK(fake_pin_level[PWM_PIN] == 255);
