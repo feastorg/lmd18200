@@ -34,6 +34,9 @@ void LMD18200::write(int16_t speed)
     // Release brake when setting speed
     releaseBrake();
 
+    // Clamp first: -(-32768) does not fit in an int16_t.
+    speed = constrain(speed, -255, 255);
+
     // Determine direction based on sign of speed.
     // For sign/magnitude PWM, set the direction pin accordingly.
     if (speed >= 0)
@@ -45,9 +48,6 @@ void LMD18200::write(int16_t speed)
         digitalWrite(_dirPin, LOW);
         speed = -speed; // use absolute value for PWM duty cycle
     }
-    // Constrain speed to valid PWM range 0-255.
-    speed = constrain(speed, 0, 255);
-
     analogWrite(_pwmPin, speed);
 }
 

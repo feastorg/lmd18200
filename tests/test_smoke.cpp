@@ -14,7 +14,15 @@ int main()
   CHECK(fake_pin_level[DIR_PIN] == HIGH);
   CHECK(fake_pin_level[PWM_PIN] == 100);
 
+  motor.write(300);
+  CHECK(fake_pin_level[DIR_PIN] == HIGH);
+  CHECK(fake_pin_level[PWM_PIN] == 255);
+
   motor.write(-300);
+  CHECK(fake_pin_level[DIR_PIN] == LOW);
+  CHECK(fake_pin_level[PWM_PIN] == 255);
+
+  motor.write(INT16_MIN); // -INT16_MIN does not fit in an int16_t
   CHECK(fake_pin_level[DIR_PIN] == LOW);
   CHECK(fake_pin_level[PWM_PIN] == 255);
 
