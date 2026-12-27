@@ -13,6 +13,10 @@ Versions before 0.1.5 have no tag, so their headings have no link.
 - The repository moved to [feastorg/lmd18200](https://github.com/feastorg/lmd18200).
   The old GitHub URL redirects, and the PlatformIO package name is unchanged.
 
+### Fixed
+
+- `write(-32768)` drives at full reverse. It set the direction with a duty of 0.
+
 ## [0.1.5] - 2026-10-23
 
 Bench-checked on a gen2 Slice_DCMT board (Nano Every) against a DC ammeter:
