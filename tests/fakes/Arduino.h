@@ -25,8 +25,9 @@ extern int fake_pin_level[256]; // last value written, or the input level to rea
 extern int fake_analog_value;    // what analogRead() returns
 
 inline void pinMode(uint8_t, uint8_t) {}
-inline void digitalWrite(uint8_t pin, int value)
+inline void digitalWrite(uint8_t pin, int level)
 {
+  const int value = level ? HIGH : LOW; // as a pin does
   fake_pin_level[pin] = value;
   fake_pin_writes.push_back({pin, value});
 }
